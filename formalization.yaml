@@ -1,0 +1,197 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4 (https://github.com/mathlib-initiative/formalization.yaml)
+version: "v0.4"
+
+project:
+  name: "Numerical inequalities in the proofs of least-perimeter partitions of the equilateral triangle and the regular hexagon into three equal areas"
+  description: >-
+    Lean 4 proofs of the seven numerical inequalities that the author's preprint uses to prove
+    that, for three regions of equal area, the least total interface length is the height
+    (sqrt 3 / 2) s in the equilateral triangle of side s and (3 sqrt 3 / 2) s in the regular
+    hexagon of side s. Triangle: pi (6 sqrt 3 + 4 sqrt 6) > 54, the squared form of Lemma 4.4
+    of the preprint; and pi sqrt 3 (1/2 + sqrt(7/20) + sqrt(3/5))^2 > 18, the inequality behind
+    the worst corner (1/4, 7/20, 2/5) of the area box of Proposition 4.6, in squared form.
+    Hexagon, with side 1, a = sqrt 3 / 2, g(x) = sqrt((2 pi / 3)(x + sqrt 3 / 4)) and
+    f2(x) = sqrt(4 pi x / 3): g(a) < f2(a) < g(2a), g(a) < sqrt 3 < f2(a) and
+    2 g(a) + f2(a) > 3 sqrt 3, the inequalities (N1), (N2), (N3) of Lemma 5.13. Lean checks
+    these inequalities only. The geometric steps of the two proofs (constant vectors, cone
+    inequalities, separation arguments, the reduction of the hexagon to a finite list of
+    configurations, and the density theorem of Braides, Conti and Garroni that carries the
+    result from polygonal partitions to sets of finite perimeter) are not formalized, and the
+    two theorems of the preprint are not proved in Lean. The preprint is computer-assisted and
+    not peer reviewed. No native_decide; only the axioms propext, Quot.sound and
+    Classical.choice.
+  authors:
+    - "Tyler Satchel Orden"
+  responsible_maintainers:
+    - "Tyler Satchel Orden"
+  license: "MIT"
+  # Extra keys (allowed by the standard): identifiers for the author and the repository.
+  author_orcid: "https://orcid.org/0009-0004-9205-7422"
+  repository_url: "https://github.com/Tyorden/three-equal-areas-lean"
+
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52A40", "49Q20", "52A38", "51M16"]
+
+sources:
+  - title: "Least-perimeter partitions of the equilateral triangle and of the regular hexagon into three regions of equal area"
+    authors:
+      - "Tyler Satchel Orden"
+    id: "https://doi.org/10.5281/zenodo.25140718"
+    type: "paper"
+    location: "Version 3 (14 December 2026, https://doi.org/10.5281/zenodo.25179650): Lemma 4.4 and Proposition 4.6 (triangle), Lemma 5.13 (hexagon), Section 6 (what was checked)"
+    relationship: "formalizes"
+    note: >-
+      Preprint by the author of this formalization, computer-assisted and not peer reviewed;
+      submitted to Ars Mathematica Contemporanea on 14 December 2026. Only its numerical
+      inequalities are formalized here. Its main theorems (Theorems 1.1 and 1.2) rest on
+      written geometric arguments that are not formalized.
+    author_endorsement: "participated"
+  - title: "The minimal perimeter for N confined deformable bubbles of equal area"
+    authors:
+      - "S. J. Cox"
+      - "E. Flikkema"
+    id: "Electron. J. Combin. 17 (2010), Research Paper R45"
+    type: "paper"
+    location: "Table of candidate values for N = 3 in the equilateral triangle and the regular hexagon"
+    relationship: "background"
+    note: >-
+      Lists the two values as conjectured or candidate values. This project does not formalize
+      anything from this paper.
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Formalized and proved: seven inequalities between explicit real numbers built from pi and
+    square roots (two for the triangle, five for the hexagon), stated in Challenge.lean. Not
+    done: any geometric statement; the two theorems on least-perimeter partitions; the bound
+    for unequal areas; uniqueness of the minimizers (which the preprint does not prove either).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "Triangle3.tri3_caseA_core"
+      file: "ThreeEqualAreas/Triangle3.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator-three-equal-areas.json"
+      literature_dependencies: []
+    - declaration: "Triangle3.tri3_box_core"
+      file: "ThreeEqualAreas/Triangle3.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator-three-equal-areas.json"
+      literature_dependencies: []
+    - declaration: "Hexagon3.mixed_case"
+      file: "ThreeEqualAreas/Hexagon3.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator-three-equal-areas.json"
+      literature_dependencies: []
+    - declaration: "Hexagon3.g_lt_width"
+      file: "ThreeEqualAreas/Hexagon3.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator-three-equal-areas.json"
+      literature_dependencies: []
+    - declaration: "Hexagon3.g_lt_f2"
+      file: "ThreeEqualAreas/Hexagon3.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator-three-equal-areas.json"
+      literature_dependencies: []
+    - declaration: "Hexagon3.f2_gt_width"
+      file: "ThreeEqualAreas/Hexagon3.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator-three-equal-areas.json"
+      literature_dependencies: []
+    - declaration: "Hexagon3.g2_gt_f2"
+      file: "ThreeEqualAreas/Hexagon3.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator-three-equal-areas.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Fable 5.2 and Claude Opus 5.5 (proofs, Lean files and checks)", "Claude Opus 5.5 (assembly of this repository)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted, under the author's direction. Claude agents found and wrote the proofs of
+        the preprint, and separate Claude agents checked them. The two Lean files were written
+        and checked with Lean 4.35.0 and Mathlib v4.35.0 on 12 December 2026 and deposited
+        unchanged at Zenodo; this repository adds the module-system header to each file, the
+        registry files and the checks of 15 December 2026.
+      cost:
+        wall_time: "each file builds in under a minute"
+        spend_usd: "subscription-based, not tracked"
+        hardware: "one laptop"
+      prompting_notes: >-
+        Prompt logs are not included. The Lean files were written to prove the numerical
+        inequalities stated in the preprint, with no sorry and no native_decide.
+  spend_usd: "subscription-based, not tracked"
+  notes: >-
+    Claude (Anthropic), a large language model, assisted this work under my direction: Claude
+    agents found and wrote the proofs, and separate Claude agents checked them; I take full
+    responsibility for the result. No AI system is an author.
+
+fidelity:
+  divergences: >-
+    The statements are the inequalities as printed in the preprint, with real numbers from
+    Mathlib (Real.pi, Real.sqrt). Two are in squared form: Lemma 4.4 compares a length with the
+    height h and is proved by comparing squares, which reduces to pi (6 sqrt 3 + 4 sqrt 6) > 54;
+    the corner of the area box in Proposition 4.6 is stated as
+    pi sqrt 3 (1/2 + sqrt(7/20) + sqrt(3/5))^2 > 18. The hexagon functions g and f2 are written
+    for side 1, with a = sqrt 3 / 2 one third of the area; by scaling this is the case the
+    preprint uses. The reductions from the geometric statements to these inequalities are in
+    the preprint and are not formalized.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 and Claude Fable 5.2 (Anthropic), 12 to 14 December 2026: independent AI referees read the written proofs and the preprint, recomputed its numbers with exact rational programs and reran the Lean files"
+  notes: >-
+    Reviewed by AI systems only. No person has refereed the preprint or this formalization.
+
+alignment:
+  namespace: "Triangle3, Hexagon3"
+  statements:
+    - source: "Lemma 4.4 (squared form): pi (6 sqrt 3 + 4 sqrt 6) > 54"
+      lean: "Triangle3.tri3_caseA_core"
+      module: "ThreeEqualAreas.Triangle3"
+      status: "proved"
+    - source: "Proposition 4.6, worst corner (1/4, 7/20, 2/5) of the area box (squared form)"
+      lean: "Triangle3.tri3_box_core"
+      module: "ThreeEqualAreas.Triangle3"
+      status: "proved"
+    - source: "Lemma 5.13 (N3): 2 g(a) + f2(a) > 3 sqrt 3"
+      lean: "Hexagon3.mixed_case"
+      module: "ThreeEqualAreas.Hexagon3"
+      status: "proved"
+    - source: "Lemma 5.13 (N2), left: g(a) < sqrt 3"
+      lean: "Hexagon3.g_lt_width"
+      module: "ThreeEqualAreas.Hexagon3"
+      status: "proved"
+    - source: "Lemma 5.13 (N1), left: g(a) < f2(a)"
+      lean: "Hexagon3.g_lt_f2"
+      module: "ThreeEqualAreas.Hexagon3"
+      status: "proved"
+    - source: "Lemma 5.13 (N2), right: sqrt 3 < f2(a)"
+      lean: "Hexagon3.f2_gt_width"
+      module: "ThreeEqualAreas.Hexagon3"
+      status: "proved"
+    - source: "Lemma 5.13 (N1), right: f2(a) < g(2a)"
+      lean: "Hexagon3.g2_gt_f2"
+      module: "ThreeEqualAreas.Hexagon3"
+      status: "proved"
+    - source: "Definitions g, f2 and a of Section 5 (side 1)"
+      lean: "Hexagon3.g, Hexagon3.f2, Hexagon3.a"
+      module: "ThreeEqualAreas.Hexagon3"
+      status: "other"
+      note: "Definitions, repeated word for word in Challenge.lean. Theorems 1.1 and 1.2 of the preprint are not formalized."
+
+acknowledgements: >-
+  Lean 4 and Mathlib.

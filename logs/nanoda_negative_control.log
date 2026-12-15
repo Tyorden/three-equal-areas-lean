@@ -1,0 +1,9 @@
+NEGATIVE CONTROL (does the nanoda setup reject a proof that uses sorry?), started Tue Dec 15 10:40:05 PST 2026
+== lake env leanexport Challenge -- Triangle3.tri3_caseA_core (the Challenge placeholder, proved by sorry) ==
+exit 0; size 67481757 bytes
+== nanoda_bin, same settings as for the Solution exports ==
+Error: export file declares unpermitted axiom "sorryAx"
+
+run with `-h` or `--help` for help
+exit 1
+finished Tue Dec 15 10:40:14 PST 2026

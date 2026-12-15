@@ -1,0 +1,26 @@
+== lake build (ulimit -t 7200; nice -n 10), clean .lake/build; started Tue Dec 15 10:26:07 PST 2026
+lean: Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+⚠ [9047/9054] Built Challenge (20s)
+warning: Challenge.lean:29:8: declaration uses `sorry`
+warning: Challenge.lean:32:8: declaration uses `sorry`
+warning: Challenge.lean:50:8: declaration uses `sorry`
+warning: Challenge.lean:54:8: declaration uses `sorry`
+warning: Challenge.lean:58:8: declaration uses `sorry`
+warning: Challenge.lean:62:8: declaration uses `sorry`
+warning: Challenge.lean:66:8: declaration uses `sorry`
+ℹ [9049/9054] Built ThreeEqualAreas.Triangle3 (21s)
+info: ThreeEqualAreas/Triangle3.lean:51:0: 'Triangle3.tri3_caseA_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThreeEqualAreas/Triangle3.lean:52:0: 'Triangle3.tri3_box_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9050/9054] Built ThreeEqualAreas.Hexagon3 (21s)
+info: ThreeEqualAreas/Hexagon3.lean:97:0: 'Hexagon3.mixed_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThreeEqualAreas/Hexagon3.lean:98:0: 'Hexagon3.g_lt_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThreeEqualAreas/Hexagon3.lean:99:0: 'Hexagon3.g_lt_f2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThreeEqualAreas/Hexagon3.lean:100:0: 'Hexagon3.f2_gt_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThreeEqualAreas/Hexagon3.lean:101:0: 'Hexagon3.g2_gt_f2' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9051/9054] Built ThreeEqualAreas (8.4s)
+✔ [9053/9054] Built Solution (10s)
+Build completed successfully (9054 jobs).
+real 48.91
+user 27.92
+sys 30.04
+exit 0; finished Tue Dec 15 10:27:04 PST 2026

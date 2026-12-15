@@ -1,0 +1,23 @@
+name = "three_equal_areas_lean"
+version = "0.1.0"
+defaultTargets = ["ThreeEqualAreas", "Challenge", "Solution"]
+
+# Mathlib v4.35.0, the version the Zenodo record states.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+# The two Lean files of the Zenodo record (ThreeEqualAreas/Triangle3.lean, ThreeEqualAreas/Hexagon3.lean).
+# The root module ThreeEqualAreas.lean imports both.
+[[lean_lib]]
+name = "ThreeEqualAreas"
+globs = ["ThreeEqualAreas", "ThreeEqualAreas.+"]
+
+# The registry pair named in comparator-three-equal-areas.json: the statements alone, with `sorry`,
+# and the module that connects them to the proofs.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

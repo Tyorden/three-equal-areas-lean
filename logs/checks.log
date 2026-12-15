@@ -1,0 +1,123 @@
+CHECKS, three-equal-areas-lean, started Tue Dec 15 10:35:10 PST 2026
+Lean: Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+== 1. lake env lean Axioms.lean ==
+'Triangle3.tri3_caseA_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle3.tri3_box_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hexagon3.mixed_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hexagon3.g_lt_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hexagon3.g_lt_f2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hexagon3.f2_gt_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hexagon3.g2_gt_f2' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+== 2. lake env lean --run tools/CompareStatements.lean $(cat tools/compare_names.txt) ==
+comparing Challenge (statements) with Solution (proofs)
+Triangle3.tri3_caseA_core: type identical in Challenge and Solution: true
+Triangle3.tri3_caseA_core: 1723 constants in the statement's closure, 0 differ
+Triangle3.tri3_caseA_core: of these, declared in Challenge itself: #[]
+Triangle3.tri3_caseA_core: axioms used by the proof in Solution: #[Classical.choice, Quot.sound, propext]
+Triangle3.tri3_caseA_core: placeholder in Challenge uses sorryAx: true
+Triangle3.tri3_box_core: type identical in Challenge and Solution: true
+Triangle3.tri3_box_core: 1723 constants in the statement's closure, 0 differ
+Triangle3.tri3_box_core: of these, declared in Challenge itself: #[]
+Triangle3.tri3_box_core: axioms used by the proof in Solution: #[Classical.choice, Quot.sound, propext]
+Triangle3.tri3_box_core: placeholder in Challenge uses sorryAx: true
+Hexagon3.mixed_case: type identical in Challenge and Solution: true
+Hexagon3.mixed_case: 1729 constants in the statement's closure, 0 differ
+Hexagon3.mixed_case: of these, declared in Challenge itself: #[Hexagon3.a, Hexagon3.f2, Hexagon3.g, Hexagon3.g._proof_1, Hexagon3.g._proof_2, Hexagon3.g._proof_3]
+Hexagon3.mixed_case: axioms used by the proof in Solution: #[Classical.choice, Quot.sound, propext]
+Hexagon3.mixed_case: placeholder in Challenge uses sorryAx: true
+Hexagon3.g_lt_width: type identical in Challenge and Solution: true
+Hexagon3.g_lt_width: 1728 constants in the statement's closure, 0 differ
+Hexagon3.g_lt_width: of these, declared in Challenge itself: #[Hexagon3.a, Hexagon3.g, Hexagon3.g._proof_1, Hexagon3.g._proof_2, Hexagon3.g._proof_3]
+Hexagon3.g_lt_width: axioms used by the proof in Solution: #[Classical.choice, Quot.sound, propext]
+Hexagon3.g_lt_width: placeholder in Challenge uses sorryAx: true
+Hexagon3.g_lt_f2: type identical in Challenge and Solution: true
+Hexagon3.g_lt_f2: 1729 constants in the statement's closure, 0 differ
+Hexagon3.g_lt_f2: of these, declared in Challenge itself: #[Hexagon3.a, Hexagon3.f2, Hexagon3.g, Hexagon3.g._proof_1, Hexagon3.g._proof_2, Hexagon3.g._proof_3]
+Hexagon3.g_lt_f2: axioms used by the proof in Solution: #[Classical.choice, Quot.sound, propext]
+Hexagon3.g_lt_f2: placeholder in Challenge uses sorryAx: true
+Hexagon3.f2_gt_width: type identical in Challenge and Solution: true
+Hexagon3.f2_gt_width: 1728 constants in the statement's closure, 0 differ
+Hexagon3.f2_gt_width: of these, declared in Challenge itself: #[Hexagon3.a, Hexagon3.f2, Hexagon3.g._proof_1, Hexagon3.g._proof_2, Hexagon3.g._proof_3]
+Hexagon3.f2_gt_width: axioms used by the proof in Solution: #[Classical.choice, Quot.sound, propext]
+Hexagon3.f2_gt_width: placeholder in Challenge uses sorryAx: true
+Hexagon3.g2_gt_f2: type identical in Challenge and Solution: true
+Hexagon3.g2_gt_f2: 1729 constants in the statement's closure, 0 differ
+Hexagon3.g2_gt_f2: of these, declared in Challenge itself: #[Hexagon3.a, Hexagon3.f2, Hexagon3.g, Hexagon3.g._proof_1, Hexagon3.g._proof_2, Hexagon3.g._proof_3]
+Hexagon3.g2_gt_f2: axioms used by the proof in Solution: #[Classical.choice, Quot.sound, propext]
+Hexagon3.g2_gt_f2: placeholder in Challenge uses sorryAx: true
+RESULT: PASS
+real 88.36
+user 23.71
+sys 23.99
+exit 0
+
+== 3. lake env lean --run tools/ModuleAxioms.lean ThreeEqualAreas.Triangle3 ThreeEqualAreas.Hexagon3 ==
+== module ThreeEqualAreas.Triangle3: 2 theorems declared in it
+Triangle3.tri3_box_core: #[Classical.choice, Quot.sound, propext]
+Triangle3.tri3_caseA_core: #[Classical.choice, Quot.sound, propext]
+== module ThreeEqualAreas.Triangle3: 2 of 2 theorems use only propext, Quot.sound, Classical.choice (or fewer)
+== module ThreeEqualAreas.Hexagon3: 8 theorems declared in it
+Hexagon3.f2_gt_width: #[Classical.choice, Quot.sound, propext]
+Hexagon3.g2_gt_f2: #[Classical.choice, Quot.sound, propext]
+Hexagon3.g_lt_f2: #[Classical.choice, Quot.sound, propext]
+Hexagon3.g_lt_width: #[Classical.choice, Quot.sound, propext]
+Hexagon3.mixed_case: #[Classical.choice, Quot.sound, propext]
+Hexagon3.s3_hi: #[Classical.choice, Quot.sound, propext]
+Hexagon3.s3_lo: #[Classical.choice, Quot.sound, propext]
+Hexagon3.s3_sq: #[Classical.choice, Quot.sound, propext]
+== module ThreeEqualAreas.Hexagon3: 8 of 8 theorems use only propext, Quot.sound, Classical.choice (or fewer)
+RESULT: PASS
+real 65.34
+user 14.78
+sys 22.01
+exit 0
+
+== 4. search of the Lean sources (outside .lake) ==
+command: grep -rn -E 'native_decide|sorry|unsafe|implemented_by|extern|ofReduceBool|^\s*axiom |debug.skipKernelTC|set_option.*(kernel|maxRecDepth|maxHeartbeats)' --include=*.lean . (excluding .lake)
+./tools/CompareStatements.lean:19:It does not replay proofs through a kernel; `lake build` and the external checkers do that.
+./tools/CompareStatements.lean:101:public unsafe def main (args0 : List String) : IO UInt32 := do
+./tools/CompareStatements.lean:145:    IO.println s!"{thm}: placeholder in {cmod} uses sorryAx: {call.contains ``sorryAx}"
+./tools/ModuleAxioms.lean:12:axiom other than `propext`, `Quot.sound` and `Classical.choice`. It is a companion to the
+./tools/ModuleAxioms.lean:24:public unsafe def main (args : List String) : IO UInt32 := do
+./ThreeEqualAreas/Hexagon3.lean:2:Numerical inequalities used in the hexagon part of the paper (Dec 12, 2026; no native_decide).
+./ThreeEqualAreas/Triangle3.lean:2:Numerical inequalities used in the triangle part of the paper (Dec 12, 2026; no native_decide).
+./Challenge.lean:8:Statements only (proofs are `sorry`), copied from `ThreeEqualAreas/Triangle3.lean` and
+./Challenge.lean:30:  sorry
+./Challenge.lean:34:  sorry
+./Challenge.lean:51:  sorry
+./Challenge.lean:55:  sorry
+./Challenge.lean:59:  sorry
+./Challenge.lean:63:  sorry
+./Challenge.lean:67:  sorry
+(end of search output)
+
+== 5. lake comparator --config comparator-three-equal-areas.json (the registry's checker) ==
+error: `lake comparator` sandboxes the code it checks with `bwrap`, which needs Linux namespaces.
+exit 2
+
+== 6. lake env leanexport Solution -- <the compared theorems> > solution.ndjson ==
+real 28.44
+user 12.34
+sys 6.60
+exit 0; size 152118014 bytes; sha256 a35b9c5a47d540bf17149e533a0d4992b0fef92f4124bceec79d8a11caf83c12
+
+== 7. con-ron --verified solution.ndjson ==
+con-ron: accepted 26513 declarations (--verified)
+real 6.60
+user 13.31
+sys 0.55
+exit 0
+
+== 8. nanoda_bin (only propext, Classical.choice, Quot.sound permitted; unpermitted axioms a hard error) ==
+Checked 28018 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+real 23.88
+user 15.73
+sys 0.53
+exit 0
+
+finished Tue Dec 15 10:39:03 PST 2026

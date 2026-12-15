@@ -1,0 +1,31 @@
+Lean files of the Zenodo record and their copies in this repository (written Tue Dec 15 10:40:43 PST 2026)
+Zenodo file: programs_and_lean.zip (version 3, 10.5281/zenodo.25179650), MD5 f6ff461fc576bf7903d5c130f64050f7 (the checksum Zenodo lists for it; the same MD5 was computed for the local copy of the deposited file)
+
+== part/lean_triangle/Triangle3.lean  ->  ThreeEqualAreas/Triangle3.lean
+sha256 as deposited:      8f9c332680ead38874d5ef459be2115aae9b21a9a739d71245204a8b19eb46c0
+sha256 in this repository: 1298396038b9113edeace899f729ecb8fb6ba779b71e61e80f12a719732757d2
+diff (deposited file, then this repository's file):
+  8c8
+  < import Mathlib
+  ---
+  > module
+  9a10,13
+  > public import Mathlib
+  > 
+  > @[expose] public section
+  > 
+
+== part/lean_hexagon/Hexagon3.lean  ->  ThreeEqualAreas/Hexagon3.lean
+sha256 as deposited:      eca2497db6b46d7b4943c8b1ca4dbd025ea4feb7965c4c4028888a92a3715fc6
+sha256 in this repository: e9609e95ed321c203676954df27dfce3d86ad0f9fb3ddeba6db18e632c1f40ab
+diff (deposited file, then this repository's file):
+  9c9
+  < import Mathlib
+  ---
+  > module
+  10a11,14
+  > public import Mathlib
+  > 
+  > @[expose] public section
+  > 
+

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Triangle3.tri3_caseA_core",
+    "Triangle3.tri3_box_core",
+    "Hexagon3.mixed_case",
+    "Hexagon3.g_lt_width",
+    "Hexagon3.g_lt_f2",
+    "Hexagon3.f2_gt_width",
+    "Hexagon3.g2_gt_f2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
